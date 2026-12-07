@@ -1,0 +1,134 @@
+- generic [ref=f1e3]:
+  - banner [ref=f1e6]:
+    - generic [ref=f1e9]:
+      - button "Deploy" [ref=f1e11] [cursor=pointer]
+      - button [ref=f1e15] [cursor=pointer]
+  - generic [ref=f1e19]:
+    - generic [ref=f1e23]:
+      - heading "📡 Churn Radar" [level=1] [ref=f1e25]
+      - paragraph [ref=f1e27]: Predice si un cliente de telecomunicaciones abandonará el servicio, consumiendo un modelo versionado en MLflow y servido por 3 réplicas en Kubernetes.
+      - generic [ref=f1e28]:
+        - text: "🔌 API:"
+        - link "http://localhost:30080" [ref=f1e29] [cursor=pointer]:
+          - /url: http://localhost:30080/docs
+      - generic [ref=f1e30]: "🧠 Modelo: churn-classifier v1 (@production)"
+      - generic [ref=f1e31]:
+        - text: "📊 Datos:"
+        - link "Telco Customer Churn (Kaggle)" [ref=f1e32] [cursor=pointer]:
+          - /url: https://www.kaggle.com/datasets/blastchar/telco-customer-churn
+      - generic [ref=f1e33]:
+        - text: 🧪
+        - link "MLflow" [ref=f1e34] [cursor=pointer]:
+          - /url: http://localhost:5000
+    - group [ref=f1e37]:
+      - generic "keyboard_arrow_right ℹ️ Resumen del proyecto y de los datos" [ref=f1e38] [cursor=pointer]:
+        - generic [ref=f1e39]:
+          - generic [ref=f1e40]: keyboard_arrow_right
+          - paragraph [ref=f1e44]: ℹ️ Resumen del proyecto y de los datos
+    - generic [ref=f1e46]:
+      - generic [ref=f1e48]:
+        - heading "Datos del cliente" [level=3] [ref=f1e53]
+        - generic [ref=f1e56]:
+          - button [ref=f1e61] [cursor=pointer]:
+            - paragraph [ref=f1e63]: 🔴 Ejemplo en riesgo
+          - button [ref=f1e68] [cursor=pointer]:
+            - paragraph [ref=f1e70]: 🟢 Ejemplo leal
+        - generic [ref=f1e74]:
+          - generic [ref=f1e76]:
+            - generic [ref=f1e221]:
+              - paragraph [ref=f1e224]: Antigüedad (meses)
+              - generic [ref=f1e225]:
+                - spinbutton "Antigüedad (meses)" [ref=f1e228]: "60"
+                - generic [ref=f1e229]:
+                  - button [ref=f1e230] [cursor=pointer]
+                  - button [ref=f1e233] [cursor=pointer]
+            - generic [ref=f1e237]:
+              - paragraph [ref=f1e240]: Cargo total acumulado
+              - generic [ref=f1e241]:
+                - spinbutton "Cargo total acumulado" [ref=f1e244]: "2700.00"
+                - generic [ref=f1e245]:
+                  - button [ref=f1e246] [cursor=pointer]
+                  - button [ref=f1e249] [cursor=pointer]
+            - generic [ref=f1e253]:
+              - paragraph [ref=f1e256]: Internet
+              - generic [ref=f1e258]:
+                - generic [ref=f1e259]:
+                  - generic [ref=f1e260]: DSL
+                  - combobox "Selected DSL. Internet" [ref=f1e262]
+                - img "open" [ref=f1e264] [cursor=pointer]
+            - generic [ref=f1e267]:
+              - paragraph [ref=f1e270]: Método de pago
+              - generic [ref=f1e272]:
+                - generic [ref=f1e273]:
+                  - generic [ref=f1e274]: Credit card (automatic)
+                  - combobox "Selected Credit card (automatic). Método de pago" [ref=f1e276]
+                - img "open" [ref=f1e278] [cursor=pointer]
+          - generic [ref=f1e138]:
+            - generic [ref=f1e281]:
+              - paragraph [ref=f1e284]: Cargo mensual
+              - generic [ref=f1e285]:
+                - spinbutton "Cargo mensual" [ref=f1e288]: "45.00"
+                - generic [ref=f1e289]:
+                  - button [ref=f1e290] [cursor=pointer]
+                  - button [ref=f1e293] [cursor=pointer]
+            - generic [ref=f1e297]:
+              - paragraph [ref=f1e300]: Contrato
+              - generic [ref=f1e302]:
+                - generic [ref=f1e303]:
+                  - generic [ref=f1e304]: Two year
+                  - combobox "Selected Two year. Contrato" [ref=f1e306]
+                - img "open" [ref=f1e308] [cursor=pointer]
+            - generic [ref=f1e311]:
+              - paragraph [ref=f1e314]: Soporte técnico
+              - generic [ref=f1e316]:
+                - generic [ref=f1e317]:
+                  - generic [ref=f1e318]: "Yes"
+                  - combobox "Selected Yes. Soporte técnico" [ref=f1e320]
+                - img "open" [ref=f1e322] [cursor=pointer]
+            - generic [ref=f1e325]:
+              - paragraph [ref=f1e328]: Factura electrónica
+              - generic [ref=f1e330]:
+                - generic [ref=f1e331]:
+                  - generic [ref=f1e332]: "No"
+                  - combobox "Selected No. Factura electrónica" [ref=f1e334]
+                - img "open" [ref=f1e336] [cursor=pointer]
+        - button [active] [ref=f1e199] [cursor=pointer]:
+          - paragraph [ref=f1e201]: 🔮 Predecir
+      - generic [ref=f1e203]:
+        - heading "Resultado" [level=3] [ref=f1e208]
+        - generic [ref=f1e343]:
+          - img:
+            - generic:
+              - generic:
+                - generic:
+                  - generic: 2.7 %
+                  - generic: ▼−23.8 pts vs promedio
+                - generic:
+                  - generic: 0%
+                  - generic: 20%
+                  - generic: 40%
+                  - generic: 60%
+                  - generic: 80%
+                  - generic: 100%
+                - generic: Probabilidad de abandono
+          - toolbar [ref=f1e344]:
+            - button "Download plot as a PNG" [ref=f1e346] [cursor=pointer]
+            - button "Fullscreen" [ref=f1e350] [cursor=pointer]
+        - generic [ref=f1e353]: "✅ Riesgo de abandono: NO"
+        - paragraph [ref=f1e360]: La línea negra marca el umbral de decisión (50 %). El promedio de la base de entrenamiento es 26.5%.
+        - generic [ref=f1e362]:
+          - generic [ref=f1e367]:
+            - paragraph [ref=f1e371]: Pod que respondió
+            - generic [ref=f1e372]: 7575dcb977-xkfs8
+          - generic [ref=f1e378]:
+            - paragraph [ref=f1e382]: Versión del modelo
+            - generic [ref=f1e383]: v1
+          - generic [ref=f1e389]:
+            - paragraph [ref=f1e393]: Run de MLflow
+            - generic [ref=f1e394]: c4fff487…
+        - group [ref=f1e398]:
+          - generic "keyboard_arrow_right Respuesta completa de la API" [ref=f1e399] [cursor=pointer]:
+            - generic [ref=f1e400]:
+              - generic [ref=f1e401]: keyboard_arrow_right
+              - paragraph [ref=f1e405]: Respuesta completa de la API
+    - generic: "Estudiantes: Luis Marcelo Garay Choqueribe · Rolando Eynar Pari · Agustin Acebo"

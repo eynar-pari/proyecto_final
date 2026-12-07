@@ -1,0 +1,43 @@
+--- Data drift - lote del mismo origen: VERDE ---
+         variable prueba  estadistico  umbral  p_value drift
+           tenure     KS       0.0376 0.00333 5.22e-01    no
+  monthly_charges     KS       0.0373 0.00333 5.32e-01    no
+    total_charges     KS       0.0242 0.00333 9.44e-01    no
+         contract    PSI       0.0025 0.20000 5.57e-01    no
+   payment_method    PSI       0.0027 0.20000 7.48e-01    no
+ internet_service    PSI       0.0060 0.20000 2.37e-01    no
+     tech_support    PSI       0.0066 0.20000 2.09e-01    no
+paperless_billing    PSI       0.0005 0.20000 6.73e-01    no
+--- Data drift - lote con deriva inyectada: ROJO (alerta) ---
+         variable prueba  estadistico  umbral  p_value drift
+           tenure     KS       0.4278 0.00333 1.53e-76    SI
+  monthly_charges     KS       0.3099 0.00333 1.33e-39    SI
+    total_charges     KS       0.1797 0.00333 1.95e-13    SI
+         contract    PSI       0.5537 0.20000 1.07e-39    SI
+   payment_method    PSI       0.0027 0.20000 7.48e-01    no
+ internet_service    PSI       0.5411 0.20000 8.70e-47    SI
+     tech_support    PSI       0.0066 0.20000 2.09e-01    no
+paperless_billing    PSI       0.0005 0.20000 6.73e-01    no
+
+Concept drift: baseline F1=0.581, alarma en lote 11
+ batch  concept    f1
+     0     0.00 0.542
+     1     0.00 0.500
+     2     0.00 0.558
+     3     0.00 0.600
+     4     0.00 0.576
+     5     0.00 0.545
+     6     0.00 0.568
+     7     0.00 0.581
+     8     0.25 0.486
+     9     0.50 0.388
+    10     0.75 0.320
+    11     1.00 0.265
+    12     1.00 0.300
+    13     1.00 0.263
+    14     1.00 0.264
+    15     1.00 0.263
+    16     1.00 0.308
+    17     1.00 0.268
+    18     1.00 0.261
+    19     1.00 0.237

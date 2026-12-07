@@ -1,0 +1,52 @@
+=== 1. Replicas Running simultaneamente ===
+NAME                        READY   STATUS    RESTARTS   AGE   IP           NODE             NOMINATED NODE   READINESS GATES
+churn-api-ddff4fc7d-74vzs   1/1     Running   0          17s   10.1.0.119   docker-desktop   <none>           <none>
+churn-api-ddff4fc7d-t4sjt   1/1     Running   0          17s   10.1.0.120   docker-desktop   <none>           <none>
+churn-api-ddff4fc7d-vbm28   1/1     Running   0          17s   10.1.0.118   docker-desktop   <none>           <none>
+
+=== 2. Balanceo de carga: 12 peticiones sucesivas, pod que responde ===
+      5 pod=churn-api-ddff4fc7d-74vzs model_version=1
+      4 pod=churn-api-ddff4fc7d-t4sjt model_version=1
+      3 pod=churn-api-ddff4fc7d-vbm28 model_version=1
+(ejemplo de respuesta completa)
+{"predictions":[1],"pod":"churn-api-ddff4fc7d-t4sjt","model_name":"churn-classifier","alias":"production","model_version":"1","run_id":"c4fff487bfc24c08bc9c94fe84e2426c"}
+
+=== 3. Autorreparacion: eliminar un pod mientras se envia trafico ===
+Eliminando churn-api-ddff4fc7d-74vzs
+pod "churn-api-ddff4fc7d-74vzs" deleted
+Durante la recuperacion: respuestas 200=30, fallidas=0
+deployment "churn-api" successfully rolled out
+NAME                        READY   STATUS    RESTARTS   AGE
+churn-api-ddff4fc7d-5lsgk   1/1     Running   0          18s
+churn-api-ddff4fc7d-t4sjt   1/1     Running   0          37s
+churn-api-ddff4fc7d-vbm28   1/1     Running   0          37s
+
+=== 4. Escalado: 3 -> 5 -> 2 replicas ===
+deployment.apps/churn-api scaled
+Waiting for deployment "churn-api" rollout to finish: 3 of 5 updated replicas are available...
+Waiting for deployment "churn-api" rollout to finish: 4 of 5 updated replicas are available...
+deployment "churn-api" successfully rolled out
+churn-api-ddff4fc7d-5lsgk Running
+churn-api-ddff4fc7d-t4sjt Running
+churn-api-ddff4fc7d-tnprw Running
+churn-api-ddff4fc7d-txsjc Running
+churn-api-ddff4fc7d-vbm28 Running
+-- pods distintos que respondieron a 20 peticiones:
+      5 churn-api-ddff4fc7d-5lsgk
+      1 churn-api-ddff4fc7d-t4sjt
+     10 churn-api-ddff4fc7d-tnprw
+      2 churn-api-ddff4fc7d-txsjc
+      2 churn-api-ddff4fc7d-vbm28
+deployment.apps/churn-api scaled
+deployment "churn-api" successfully rolled out
+churn-api-ddff4fc7d-5lsgk Terminating
+churn-api-ddff4fc7d-t4sjt Running
+churn-api-ddff4fc7d-tnprw Terminating
+churn-api-ddff4fc7d-txsjc Terminating
+churn-api-ddff4fc7d-vbm28 Running
+-- pods distintos que respondieron a 20 peticiones:
+      7 churn-api-ddff4fc7d-t4sjt
+     13 churn-api-ddff4fc7d-vbm28
+deployment.apps/churn-api scaled
+Waiting for deployment "churn-api" rollout to finish: 2 of 3 updated replicas are available...
+deployment "churn-api" successfully rolled out

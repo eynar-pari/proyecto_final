@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: churn-api
+spec:
+  type: NodePort   # accesible en localhost:30080 (Docker Desktop); en minikube: minikube service churn-api --url
+  selector: {app: churn-api}
+  ports:
+    - port: 8000
+      targetPort: 8000
+      nodePort: 30080

@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: churn-api
+  labels: {app: churn-api}
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: churn-api}
+  template:
+    metadata:
+      labels: {app: churn-api}
+    spec:
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: churn-api
+          image: churn-api:1.0
+          lifecycle:
+            preStop:   # deja que el Service quite el pod de los endpoints antes de matar el proceso
+              exec: {command: ["sleep", "8"]}
+          imagePullPolicy: IfNotPresent   # imagen construida localmente (Docker Desktop)
+          ports:
+            - containerPort: 8000
+          env:
+            - name: MLFLOW_TRACKING_URI
+              value: "http://host.docker.internal:5000"
+            - name: MODEL_NAME
+              value: "churn-classifier"
+            - name: MODEL_ALIAS
+              value: "production"
+            - name: POD_NAME
+              valueFrom:
+                fieldRef: {fieldPath: metadata.name}
+          readinessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /health, port: 8000}
+            initialDelaySeconds: 30
+            periodSeconds: 10
+          resources:
+            requests: {cpu: 100m, memory: 256Mi}
+            limits: {cpu: 500m, memory: 768Mi}
