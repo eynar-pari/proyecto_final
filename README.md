@@ -1,6 +1,6 @@
 # Trabajo Final
 - Rolando Eynar Pari Cahuna
-- 
+- Luis Marcelo Garay Choqueribe
 -
 
 # MLOps churn: MLflow + Docker + Kubernetes + drift
