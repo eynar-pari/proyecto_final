@@ -1,7 +1,6 @@
 .venv/
+.deepeval
 __pycache__/
 .pytest_cache/
-mlflow.db
 mlartifacts/
 mlruns/
-mlflow_server.log
