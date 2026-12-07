@@ -1,3 +1,8 @@
+# Trabajo Final
+- Rolando Eynar Pari Cahuna
+- 
+-
+
 # MLOps churn: MLflow + Docker + Kubernetes + drift
 
 Modelo de churn (dataset publico **Telco Customer Churn**, clasificacion tabular) con trazabilidad en MLflow,
